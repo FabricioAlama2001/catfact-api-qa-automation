@@ -2,15 +2,17 @@
 
 ## Descripción
 
-Este repositorio contiene la solución para una prueba técnica de QA Automation Engineer enfocada en pruebas de API usando Postman.
+Este repositorio contiene la solución para una prueba técnica de QA Automation Engineer enfocada en el diseño y automatización de pruebas de API utilizando Postman.
 
-La API utilizada es CatFact.ninja:
+La API utilizada es CatFact.ninja, una API pública que permite consultar datos relacionados con gatos y razas.
 
-https://catfact.ninja/
+API base:
 
-## Objetivo
+https://catfact.ninja
 
-Diseñar, automatizar y documentar pruebas de API para validar endpoints públicos relacionados con facts y razas de gatos.
+## Objetivo de la prueba
+
+El objetivo fue crear una colección de Postman con validaciones automatizadas para diferentes endpoints de la API, usando variables, documentación clara y evidencia de ejecución.
 
 ## Herramientas utilizadas
 
@@ -19,55 +21,103 @@ Diseñar, automatizar y documentar pruebas de API para validar endpoints públic
 - GitHub
 - VSCode
 
-## Estructura del proyecto
+## Estructura del repositorio
 
-```txt
 catfact-api-qa-automation/
 ├── postman/
+│   ├── collection.json
 │   ├── README.md
 │   └── evidence/
 │       └── reporte.png
 ├── .gitignore
 └── README.md
 
+## Requests implementados
 
+La colección contiene los siguientes requests:
 
+1. Random Fact  
+   GET /fact
 
+2. Fact With Max Length  
+   GET /fact?max_length=50
 
+3. Breeds List  
+   GET /breeds
 
+4. Breeds Page  
+   GET /breeds?page=2
 
+## Uso de variables
 
----
+Se utilizaron variables de colección para evitar valores fijos repetidos y facilitar el mantenimiento:
 
-Ahora llena el README de la carpeta `postman`:
+- baseUrl: URL base de la API.
+- maxLength: longitud máxima usada para el endpoint /fact.
+- breedsPage: número de página usado para validar paginación.
+- responseTimeLimitMs: tiempo máximo permitido para cada respuesta.
 
-```bash
-cat > postman/README.md <<'EOF'
-# Postman Collection
+## Validaciones implementadas
 
-Esta carpeta contendrá la colección de Postman exportada y la evidencia de ejecución.
+En los requests se implementaron validaciones automatizadas para:
 
-## Contenido esperado
+- Código de estado HTTP 200.
+- Tiempo de respuesta menor a 2 segundos.
+- Respuesta en formato JSON.
+- Existencia de campos obligatorios.
+- Tipos de datos esperados.
+- Longitud máxima del fact cuando aplica.
+- Coincidencia entre el campo length y la longitud real del texto.
+- Estructura de paginación en el listado de razas.
+- Longitud de arrays en respuestas paginadas.
+- Validación de campos por cada raza devuelta.
 
-- `collection.json`: colección exportada desde Postman.
-- `evidence/reporte.png`: captura de pantalla del resultado de ejecución de la colección.
+## Cómo importar la colección
 
-## Requests requeridos
+1. Abrir Postman.
+2. Hacer clic en Import.
+3. Seleccionar el archivo:
 
-La colección debe contener al menos los siguientes requests:
+postman/collection.json
 
-1. GET /fact
-2. GET /fact?max_length=50
-3. GET /breeds
-4. GET /breeds?page=2
+4. Importar la colección en el workspace.
 
-## Validaciones esperadas
+## Cómo ejecutar la colección
 
-Cada request debe validar:
+1. Abrir la colección CatFact API QA Automation.
+2. Hacer clic en Run Collection.
+3. Verificar que estén seleccionados los 4 requests.
+4. Ejecutar la colección.
+5. Revisar los resultados de los tests.
 
-- Status code
-- Campos obligatorios
-- Tipos de datos
-- Formatos cuando aplique
-- Longitud de arrays cuando aplique
-- Tiempo de respuesta menor a 2 segundos
+## Evidencia de ejecución
+
+La evidencia de ejecución se encuentra en:
+
+postman/evidence/reporte.png
+
+En la ejecución realizada se obtuvo:
+
+- 35 tests ejecutados.
+- 35 tests aprobados.
+- 0 errores.
+- Tiempo total aproximado: 1.9 segundos.
+
+## Qué mejoraría con más tiempo
+
+Con más tiempo agregaría:
+
+- Pruebas negativas para validar errores controlados.
+- Ejecución automatizada con Newman desde línea de comandos.
+- Integración con GitHub Actions para ejecutar la colección automáticamente.
+- Reportes HTML generados automáticamente.
+- Mayor cobertura sobre parámetros adicionales de la API.
+
+## Tiempo aproximado invertido
+
+El tiempo aproximado invertido fue de 2 horas, incluyendo análisis, creación de la colección, automatización de validaciones, ejecución, evidencia y documentación.
+
+## Notas
+
+Durante la prueba no se requirió autenticación.  
+La colección fue diseñada usando variables de colección para mejorar su mantenimiento y reutilización.
